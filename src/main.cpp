@@ -1,17 +1,24 @@
+
 #include <Arduino.h>
 
-// Pengujian STM32F103C6T6
-// LED onboard PC13 aktif-LOW
-
 void setup() {
-    pinMode(PC13, OUTPUT);
-    digitalWrite(PC13, HIGH);
+    // Aktifkan clock GPIOC
+    RCC->APB2ENR |= RCC_APB2ENR_IOPCEN;
+
+    // PC13 sebagai output push-pull 2 MHz
+    GPIOC->CRH &= ~(0xF << 20);
+    GPIOC->CRH |=  (0x2 << 20);
+
+    // LED mati (aktif LOW)
+    GPIOC->BSRR = (1U << 13);
 }
 
 void loop() {
-    digitalWrite(PC13, LOW);
-    delay(1000);
+    // LED menyala
+    GPIOC->BRR = (1U << 13);
+    delay(500);
 
-    digitalWrite(PC13, HIGH);
-    delay(1000);
+    // LED mati
+    GPIOC->BSRR = (1U << 13);
+    delay(500);
 }
