@@ -1,3 +1,4 @@
+
 name: Build STM32 C6 LED Test
 
 on:
@@ -6,12 +7,14 @@ on:
     branches:
       - main
     paths:
-      - "c6/**"
-      - ".github/workflows/build-c6.yml"
+      - "platformio.ini"
+      - "src/**"
+      - ".github/workflows/build.yml"
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,13 +30,13 @@ jobs:
           pip install platformio
 
       - name: Build STM32F103C6 firmware
-        run: pio run -d c6
+        run: pio run
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: STM32F103C6-LED-Test
           path: |
-            c6/.pio/build/bluepill_f103c6/firmware.bin
-            c6/.pio/build/bluepill_f103c6/firmware.elf
+            .pio/build/bluepill_f103c6/firmware.bin
+            .pio/build/bluepill_f103c6/firmware.elf
           if-no-files-found: error
